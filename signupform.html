@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    input.success {
+      border-color: #2ecc71;
+    }
+
+    input.error {
+      border-color: #e74c3c;
+    }
+
+    small {
+      color: #e74c3c;
+      font-size: 12px;
+      visibility: visible;
+      margin-top: 3px;
+      display: block;
+      min-height: 18px;
+    }
+
+    .full {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .full:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="signup">
+      <h1>Sign Up</h1>
+
+      <!-- Name -->
+      <div class="field">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your fullname" />
+        <small></small>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="Enter your email address" />
+        <small></small>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter your password" />
+        <small></small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter your password" />
+        <small></small>
+      </div>
+
+      <!-- Submit -->
+      <div class="field">
+        <button type="submit" class="full">Sign Up</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("signup").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Input Fields
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const confirmPasswordInput = document.getElementById("confirmPassword");
+
+      // Input Values
+      const nameValue = nameInput.value.trim();
+      const emailValue = emailInput.value.trim();
+      const passwordValue = passwordInput.value.trim();
+      const confirmPasswordValue = confirmPasswordInput.value.trim();
+
+      // Error Fields
+      const nameError = nameInput.nextElementSibling;
+      const emailError = emailInput.nextElementSibling;
+      const passwordError = passwordInput.nextElementSibling;
+      const confirmPasswordError = confirmPasswordInput.nextElementSibling;
+
+      // Regex
+      const nameRegex = /^[a-zA-Z\s]+$/;
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      let isValid = true;
+
+      // Name validation
+      if (nameValue === "") {
+        nameError.textContent = "Name is required";
+        nameInput.classList.add("error");
+        nameInput.classList.remove("success");
+        isValid = false;
+      } else if (!nameRegex.test(nameValue)) {
+        nameError.textContent = "Name must contain only letters and spaces";
+        nameInput.classList.add("error");
+        nameInput.classList.remove("success");
+        isValid = false;
+      } else {
+        nameError.textContent = "";
+        nameInput.classList.remove("error");
+        nameInput.classList.add("success");
+      }
+
+      // Email validation
+      if (emailValue === "") {
+        emailError.textContent = "Email is required";
+        emailInput.classList.add("error");
+        emailInput.classList.remove("success");
+        isValid = false;
+      } else if (!emailRegex.test(emailValue)) {
+        emailError.textContent = "Invalid email format";
+        emailInput.classList.add("error");
+        emailInput.classList.remove("success");
+        isValid = false;
+      } else {
+        emailError.textContent = "";
+        emailInput.classList.remove("error");
+        emailInput.classList.add("success");
+      }
+
+      // Password validation
+      if (passwordValue === "") {
+        passwordError.textContent = "Password is required";
+        passwordInput.classList.add("error");
+        passwordInput.classList.remove("success");
+        isValid = false;
+      } else if (passwordValue.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+        passwordInput.classList.add("error");
+        passwordInput.classList.remove("success");
+        isValid = false;
+      } else {
+        passwordError.textContent = "";
+        passwordInput.classList.remove("error");
+        passwordInput.classList.add("success");
+      }
+
+      // Confirm password validation
+      if (confirmPasswordValue === "") {
+        confirmPasswordError.textContent = "Please confirm your password";
+        confirmPasswordInput.classList.add("error");
+        confirmPasswordInput.classList.remove("success");
+        isValid = false;
+      } else if (passwordValue !== confirmPasswordValue) {
+        confirmPasswordError.textContent = "Passwords do not match";
+        confirmPasswordInput.classList.add("error");
+        confirmPasswordInput.classList.remove("success");
+        isValid = false;
+      } else {
+        confirmPasswordError.textContent = "";
+        confirmPasswordInput.classList.remove("error");
+        confirmPasswordInput.classList.add("success");
+      }
+
+      // Final submission check
+      if (isValid) {
+        alert("Form is valid and ready to submit!");
+        // this.submit(); // Uncomment this to actually submit the form
+      }
+    });
+  </script>
+</body>
+</html>
